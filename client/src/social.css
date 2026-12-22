@@ -1,0 +1,16 @@
+.user-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.user-card p { margin: 2px 0 0; }
+.button-link { background: var(--sea); color: #fff; padding: 8px 14px; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+.button-link:hover { background: var(--sea-dark); }
+
+.chat-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.chat-header h2 { margin: 0; }
+.messages { height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px 0; }
+.bubble { max-width: 80%; padding: 8px 12px; border-radius: 4px; border: 1px solid var(--line); background: #fff; }
+.bubble p { margin: 0 0 4px; }
+.bubble.mine { align-self: flex-end; background: var(--sea); color: #fff; border-color: var(--sea); }
+.bubble.theirs { align-self: flex-start; }
+.translation { color: var(--sea-dark); font-style: italic; border-top: 1px dashed var(--line); padding-top: 4px; }
+button.small { padding: 4px 10px; font-size: 0.85rem; }
+.send-row { display: flex; gap: 8px; }
+.send-row input { flex: 1; }

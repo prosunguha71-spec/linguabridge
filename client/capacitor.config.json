@@ -1,0 +1,6 @@
+{
+  "appId": "com.linguabridge.app",
+  "appName": "LinguaBridge",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}

@@ -1,0 +1,9 @@
+.panel.wide { max-width: 640px; }
+.passage { font-size: 1.15rem; line-height: 1.7; padding: 12px 14px; background: var(--mist); border-left: 4px solid var(--marigold); }
+.recorder { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 22px; }
+.recorder audio { max-width: 100%; }
+button.secondary { background: #fff; color: var(--sea-dark); border: 1px solid var(--sea); }
+button.secondary:hover { background: var(--mist); }
+.scores { margin: 12px 0; padding-left: 18px; }
+.panel.pass { border-left-color: var(--marigold); }
+.panel.fail { border-left-color: var(--danger); }

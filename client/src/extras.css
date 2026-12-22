@@ -1,0 +1,17 @@
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.phrases { list-style: none; padding: 0; margin: 0; }
+.phrases li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.phrase { font-size: 1.25rem; margin: 0; }
+.meaning { margin: 2px 0 0; color: var(--sea-dark); }
+
+.stars { color: var(--marigold); white-space: nowrap; }
+.star { background: none; color: var(--marigold); padding: 0 2px; font-size: 1.4rem; }
+.star:hover { background: none; }
+
+.bubble-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.rating-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.chat-actions { display: flex; gap: 12px; align-items: center; }
+details { margin-top: 12px; }
+details select { margin-right: 8px; padding: 6px; }
+
+.call-frame { width: 100%; height: 60vh; border: 1px solid var(--line); border-radius: 4px; }

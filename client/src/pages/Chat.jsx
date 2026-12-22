@@ -1,0 +1,114 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import useAuth from "../hooks/useAuth";
+import useChat from "../hooks/useChat";
+import { supabase } from "../services/supabase";
+import { getRating, rateUser, reportUser, REPORT_REASONS } from "../services/ratings";
+import { speechCode } from "../data/languages";
+import MessageBubble from "../components/MessageBubble";
+import RatingStars from "../components/RatingStars";
+import "../voice.css";
+import "../social.css";
+import "../extras.css";
+
+export default function Chat() {
+  const { partnerId } = useParams();
+  const { user, profile } = useAuth();
+  const { messages, send, error } = useChat(partnerId);
+  const [partner, setPartner] = useState(null);
+  const [rating, setRating] = useState({ average: null, count: 0, mine: 0 });
+  const [text, setText] = useState("");
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [reason, setReason] = useState("spam");
+  const bottomRef = useRef(null);
+
+  useEffect(() => {
+    supabase.from("profiles").select("full_name, teach_language").eq("id", partnerId).maybeSingle()
+      .then(({ data }) => setPartner(data));
+    getRating(partnerId).then(setRating).catch(() => {});
+  }, [partnerId]);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
+
+  async function handleSend(e) {
+    e.preventDefault();
+    const content = text.trim();
+    if (!content) return;
+    setSending(true);
+    if (await send(content)) setText("");
+    setSending(false);
+  }
+
+  async function handleRate(stars) {
+    setNotice("");
+    try {
+      await rateUser(partnerId, stars);
+      setRating(await getRating(partnerId));
+      setNotice("Thanks for rating.");
+    } catch (e) {
+      setNotice(e.message);
+    }
+  }
+
+  async function handleReport() {
+    setNotice("");
+    try {
+      await reportUser(partnerId, reason);
+      setNotice("Report sent. Thank you.");
+    } catch (e) {
+      setNotice(e.message);
+    }
+  }
+
+  return (
+    <div className="panel wide">
+      <div className="chat-header">
+        <h2>{partner?.full_name ?? "Chat"}</h2>
+        <div className="chat-actions">
+          <Link className="button-link" to={`/call/${partnerId}`}>Voice call</Link>
+          <Link to="/matches">All partners</Link>
+        </div>
+      </div>
+
+      <div className="rating-row">
+        <span>Your rating:</span>
+        <RatingStars value={rating.mine} onChange={handleRate} />
+        {rating.count > 0 && <span>Average {rating.average} from {rating.count}</span>}
+      </div>
+
+      <div className="messages">
+        {messages.length === 0 && <p>Say hello. Write in either language.</p>}
+        {messages.map((m) => (
+          <MessageBubble
+            key={m.id}
+            message={m}
+            mine={m.sender_id === user.id}
+            translateTo={profile?.teach_language}
+            listenLang={speechCode(partner?.teach_language)}
+          />
+        ))}
+        <div ref={bottomRef} />
+      </div>
+
+      {error && <p className="error">{error}</p>}
+      {notice && <p className="notice">{notice}</p>}
+      <form className="send-row" onSubmit={handleSend}>
+        <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a message" maxLength={1000} />
+        <button disabled={sending || !text.trim()}>Send</button>
+      </form>
+
+      <details>
+        <summary>Report this person</summary>
+        <p>
+          <select value={reason} onChange={(e) => setReason(e.target.value)}>
+            {REPORT_REASONS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          <button type="button" className="secondary" onClick={handleReport}>Send report</button>
+        </p>
+      </details>
+    </div>
+  );
+}
