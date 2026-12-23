@@ -22,7 +22,7 @@ export default function Call() {
       pc?.close();
       queue = [];
       pc = new RTCPeerConnection({
-        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }],
+        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:in.relay.metered.ca:80', 'turn:in.relay.metered.ca:80?transport=tcp', 'turn:in.relay.metered.ca:443', 'turns:in.relay.metered.ca:443?transport=tcp'], username: import.meta.env.VITE_TURN_USER, credential: import.meta.env.VITE_TURN_PASSWORD }],
       });
       micRef.current.getTracks().forEach((t) => pc.addTrack(t, micRef.current));
       pc.onicecandidate = (e) => {
@@ -117,4 +117,5 @@ export default function Call() {
     </div>
   );
 }
+
 
