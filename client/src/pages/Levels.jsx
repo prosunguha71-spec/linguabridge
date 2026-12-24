@@ -39,6 +39,17 @@ function makeQuestions(words, count) {
   }));
 }
 
+function Fox({ text }) {
+  return (
+    <div aria-live="polite">
+      <div style={{ fontSize: 80, display: 'inline-block', animation: 'hop 1.5s ease-in-out infinite' }}>🦊</div>
+      <p style={{ background: '#fff4cc', border: '3px solid #ffc83d', borderRadius: 20, padding: '8px 16px', fontSize: 22 }}>
+        {text}
+      </p>
+    </div>
+  );
+}
+
 // Steps: levels 1-5, test 1, levels 6-10, test 2
 const STEPS = [0, 1, 2, 3, 4, 'test1', 5, 6, 7, 8, 9, 'test2'];
 
@@ -66,6 +77,7 @@ export default function Levels() {
   function answer(option) {
     const q = game.questions[game.n];
     const correct = option.word === q.word;
+    say(correct ? 'Great job!' : `It was ${q.word}`);
     setGame({
       ...game,
       n: game.n + 1,
@@ -108,7 +120,7 @@ export default function Levels() {
     <div className="panel wide" style={{ textAlign: 'center' }}>
       {game.learning ? (
         <>
-          <h2>🦊 Hello! Tap a word to hear it.</h2>
+          <Fox text="Hello! Tap a word to hear it." />
           {game.words.map((w) => (
             <p key={w.word}>
               <span style={{ fontSize: 48 }}>{w.pic}</span>{' '}
@@ -121,19 +133,17 @@ export default function Levels() {
         <>
           <p>Question {game.n + 1} of {total}</p>
           <div style={{ fontSize: 96 }}>{q.pic}</div>
-          <h2>What is this?</h2>
+          <Fox text={game.message || 'What is this?'} />
           {q.options.map((o) => (
             <p key={o.word}>
               <button onClick={() => answer(o)} style={{ minWidth: 180 }}>{o.word}</button>
             </p>
           ))}
-          <p aria-live="polite">{game.message}</p>
         </>
       ) : (
         <>
-          <div style={{ fontSize: 96 }}>{passed ? '🏆' : '🦊'}</div>
-          <h2>{game.score} out of {total}</h2>
-          <p>{passed ? 'You did it! How much you have improved!' : 'Good try! Let us practise again.'}</p>
+          <h2>{passed ? '🏆 ' : ''}{game.score} out of {total}</h2>
+          <Fox text={passed ? 'You did it! You have improved so much!' : 'Good try! Let us practise again.'} />
           <button onClick={() => finish(passed)}>Continue</button>
         </>
       )}
