@@ -89,3 +89,7 @@ form:has(input[type='password'])::before {
 @media (prefers-reduced-motion: reduce) {
   form:has(input[type='password'])::before { animation: none; }
 }
+
+form.panel:has(input[type='password']) h2 { text-align: center; }
+form.panel:has(input[type='password']) h2::after { content: 'Hi friend! Ready to learn today?'; display: block; font-size: 1rem; font-weight: 500; color: var(--ink); }
+form.panel:has(input[type='password']) button { width: 100%; font-size: 1.2rem; margin-top: 8px; }
