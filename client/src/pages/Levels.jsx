@@ -1,0 +1,143 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import useAuth from '../hooks/useAuth';
+
+const LEVELS = [
+  ['Animals', '🐶 dog,🐱 cat,🐮 cow,🐟 fish,🐦 bird'],
+  ['Fruit', '🍎 apple,🍌 banana,🍇 grapes,🥭 mango,🍊 orange'],
+  ['Colours', '🔴 red,🔵 blue,🟢 green,🟡 yellow,⚫ black'],
+  ['Body', '👁️ eye,👂 ear,👃 nose,👄 mouth,✋ hand'],
+  ['Home', '🏠 house,🚪 door,🛏️ bed,🪑 chair,🪟 window'],
+  ['School', '📕 book,✏️ pencil,🎒 bag,📏 ruler,🏫 school'],
+  ['Food', '🍚 rice,🥛 milk,🥚 egg,🍞 bread,💧 water'],
+  ['Nature', '☀️ sun,🌙 moon,⭐ star,🌳 tree,🌸 flower'],
+  ['Travel', '🚗 car,🚌 bus,🚆 train,✈️ plane,🚲 bicycle'],
+  ['Actions', '🏃 run,😴 sleep,🍽️ eat,📖 read,🎤 sing'],
+].map(([title, list]) => ({
+  title,
+  words: list.split(',').map((w) => {
+    const [pic, word] = w.split(' ');
+    return { pic, word };
+  }),
+}));
+
+const shuffle = (list) => [...list].sort(() => Math.random() - 0.5);
+
+function say(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.8;
+  window.speechSynthesis.speak(u);
+}
+
+function makeQuestions(words, count) {
+  return shuffle(words).slice(0, count).map((w) => ({
+    ...w,
+    options: shuffle([w, ...shuffle(words.filter((x) => x !== w)).slice(0, 2)]),
+  }));
+}
+
+// Steps: levels 1-5, test 1, levels 6-10, test 2
+const STEPS = [0, 1, 2, 3, 4, 'test1', 5, 6, 7, 8, 9, 'test2'];
+
+export default function Levels() {
+  const { profile } = useAuth();
+  const key = 'levels-' + (profile?.id ?? 'me');
+  const [done, setDone] = useState(() => Number(localStorage.getItem(key)) || 0);
+  const [game, setGame] = useState(null);
+
+  function open(index) {
+    const step = STEPS[index];
+    const isTest = typeof step !== 'number';
+    const from = step === 'test1' ? 0 : 5;
+    const words = isTest
+      ? LEVELS.slice(from, from + 5).flatMap((l) => l.words)
+      : LEVELS[step].words;
+    setGame({
+      index, isTest, words,
+      learning: !isTest,
+      questions: makeQuestions(words, isTest ? 10 : 5),
+      n: 0, score: 0, message: '',
+    });
+  }
+
+  function answer(option) {
+    const q = game.questions[game.n];
+    const correct = option.word === q.word;
+    setGame({
+      ...game,
+      n: game.n + 1,
+      score: game.score + (correct ? 1 : 0),
+      message: correct ? '🎉 Great job!' : `It was "${q.word}". Keep going!`,
+    });
+  }
+
+  function finish(passed) {
+    if (passed && game.index >= done) {
+      localStorage.setItem(key, game.index + 1);
+      setDone(game.index + 1);
+    }
+    setGame(null);
+  }
+
+  if (!game) {
+    return (
+      <div className="panel wide" style={{ textAlign: 'center' }}>
+        <h2>🦊 Your English path</h2>
+        <p>Finish a level to unlock the next one.</p>
+        {STEPS.map((s, i) => (
+          <p key={s}>
+            <button disabled={i > done} onClick={() => open(i)} style={{ minWidth: 220 }}>
+              {i < done ? '⭐ ' : i > done ? '🔒 ' : '▶ '}
+              {typeof s === 'number' ? `Level ${s + 1}: ${LEVELS[s].title}` : `🏆 Test ${s === 'test1' ? 1 : 2}`}
+            </button>
+          </p>
+        ))}
+        <Link to="/lessons">Back to lessons</Link>
+      </div>
+    );
+  }
+
+  const q = game.questions[game.n];
+  const total = game.questions.length;
+  const passed = game.score >= Math.ceil(total * 0.8);
+
+  return (
+    <div className="panel wide" style={{ textAlign: 'center' }}>
+      {game.learning ? (
+        <>
+          <h2>🦊 Hello! Tap a word to hear it.</h2>
+          {game.words.map((w) => (
+            <p key={w.word}>
+              <span style={{ fontSize: 48 }}>{w.pic}</span>{' '}
+              <button onClick={() => say(w.word)}>🔊 {w.word}</button>
+            </p>
+          ))}
+          <button onClick={() => setGame({ ...game, learning: false })}>I am ready!</button>
+        </>
+      ) : q ? (
+        <>
+          <p>Question {game.n + 1} of {total}</p>
+          <div style={{ fontSize: 96 }}>{q.pic}</div>
+          <h2>What is this?</h2>
+          {q.options.map((o) => (
+            <p key={o.word}>
+              <button onClick={() => answer(o)} style={{ minWidth: 180 }}>{o.word}</button>
+            </p>
+          ))}
+          <p aria-live="polite">{game.message}</p>
+        </>
+      ) : (
+        <>
+          <div style={{ fontSize: 96 }}>{passed ? '🏆' : '🦊'}</div>
+          <h2>{game.score} out of {total}</h2>
+          <p>{passed ? 'You did it! How much you have improved!' : 'Good try! Let us practise again.'}</p>
+          <button onClick={() => finish(passed)}>Continue</button>
+        </>
+      )}
+      <p><button onClick={() => setGame(null)}>Exit</button></p>
+    </div>
+  );
+}
