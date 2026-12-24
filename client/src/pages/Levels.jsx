@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
+import { supabase } from '../services/supabase';
 
 const LEVELS = [
   ['Animals', '🐶 dog,🐱 cat,🐮 cow,🐟 fish,🐦 bird'],
@@ -59,6 +60,25 @@ export default function Levels() {
   const [done, setDone] = useState(() => Number(localStorage.getItem(key)) || 0);
   const [game, setGame] = useState(null);
 
+  // Load saved stars; keep whichever is further, this device or the database
+  useEffect(() => {
+    if (!profile?.id) return;
+    supabase.from('profiles').select('level_done').eq('id', profile.id).single()
+      .then(({ data }) => {
+        const local = Number(localStorage.getItem(key)) || 0;
+        const best = Math.max(local, data?.level_done ?? 0);
+        setDone(best);
+        localStorage.setItem(key, best);
+        if (data && best > data.level_done) save(best);
+      });
+  }, [profile?.id]);
+
+  async function save(value) {
+    const { error } = await supabase.from('profiles')
+      .update({ level_done: value }).eq('id', profile.id);
+    if (error) console.error('Could not save progress', error);
+  }
+
   function open(index) {
     const step = STEPS[index];
     const isTest = typeof step !== 'number';
@@ -90,6 +110,7 @@ export default function Levels() {
     if (passed && game.index >= done) {
       localStorage.setItem(key, game.index + 1);
       setDone(game.index + 1);
+      if (profile?.id) save(game.index + 1);
     }
     setGame(null);
   }
