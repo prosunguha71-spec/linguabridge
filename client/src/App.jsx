@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+﻿import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -11,6 +11,7 @@ import Matches from "./pages/Matches";
 import Chat from "./pages/Chat";
 import Lessons from "./pages/Lessons";
 import Call from "./pages/Call";
+import Levels from "./pages/Levels";
 
 export default function App() {
   return (
@@ -29,6 +30,7 @@ export default function App() {
           <Route path="/voice-test" element={<ProtectedRoute><VoiceTest /></ProtectedRoute>} />
           <Route path="/matches" element={<ProtectedRoute><Matches /></ProtectedRoute>} />
           <Route path="/chat/:partnerId" element={<ProtectedRoute><Chat /></ProtectedRoute>} />
+          <Route path="/levels" element={<ProtectedRoute><Levels /></ProtectedRoute>} />
           <Route path="/lessons" element={<ProtectedRoute><Lessons /></ProtectedRoute>} />
           <Route path="/call/:partnerId" element={<ProtectedRoute><Call /></ProtectedRoute>} />
         </Routes>
@@ -36,3 +38,4 @@ export default function App() {
     </BrowserRouter>
   );
 }
+
