@@ -1,20 +1,20 @@
-import { supabaseAdmin } from "./supabaseAdmin.js";
+﻿import { supabaseAdmin } from "./supabaseAdmin.js";
 import { ratingStats } from "./ratings.js";
 
 // A match = a verified teacher of the language I want, who wants the language I teach.
 // Same city first, then higher rating.
 export async function findMatches(userId) {
   const { data: me, error } = await supabaseAdmin
-    .from("profiles").select("teach_language, learn_language, city").eq("id", userId).single();
+    .from("profiles").select("teach_language, learn_language, city, is_adult").eq("id", userId).single();
   if (error) throw error;
-  if (!me.teach_language || !me.learn_language) return [];
+  if (!me.is_adult || !me.teach_language || !me.learn_language) return [];
 
   const { data, error: listError } = await supabaseAdmin
     .from("profiles")
     .select("id, full_name, city, teach_language, learn_language")
     .eq("teach_language", me.learn_language)
     .eq("learn_language", me.teach_language)
-    .eq("teach_verified", true)
+    .eq("teach_verified", true).eq("is_adult", true)
     .neq("id", userId)
     .limit(50);
   if (listError) throw listError;
@@ -30,3 +30,4 @@ export async function findMatches(userId) {
     }))
     .sort((a, b) => Number(b.sameCity) - Number(a.sameCity) || (b.ratingAvg ?? 0) - (a.ratingAvg ?? 0));
 }
+
