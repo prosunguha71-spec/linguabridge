@@ -1,4 +1,4 @@
-# LinguaBridge
+﻿# LinguaBridge
 
 A language exchange web app. You teach a language you know and learn a language from your partner.
 
@@ -71,7 +71,7 @@ cd linguabridge
 
 ### 2. Set up the database
 
-In the Supabase SQL Editor, run `database/all_in_one.sql`, then `database/realtime_policies.sql` (once).
+In the Supabase SQL Editor, run `database/all_in_one.sql`, then `database/realtime_policies.sql` (once), then `database/updates.sql`. To test chat, set `is_adult` to TRUE for adult test accounts only.
 
 ### 3. Add settings
 
@@ -142,3 +142,4 @@ Merging into `main` can update the live app.
 ## Contact
 
 Contact us through our GitHub profiles above, or open an **Issue** in this repository.
+
