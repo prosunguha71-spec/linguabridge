@@ -22,7 +22,7 @@ export default function Call() {
       pc?.close();
       queue = [];
       pc = new RTCPeerConnection({
-        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:in.relay.metered.ca:80', 'turn:in.relay.metered.ca:80?transport=tcp', 'turn:in.relay.metered.ca:443', 'turns:in.relay.metered.ca:443?transport=tcp'], username: import.meta.env.VITE_TURN_USER, credential: import.meta.env.VITE_TURN_PASSWORD }],
+        iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: ['turn:in.relay.metered.ca:80', 'turn:in.relay.metered.ca:80?transport=tcp', 'turn:in.relay.metered.ca:443', 'turns:in.relay.metered.ca:443?transport=tcp'], username: import.meta.env.VITE_TURN_USER, credential: import.meta.env.VITE_TURN_PASSWORD }].filter((s) => !('username' in s) || s.username),
       });
       micRef.current.getTracks().forEach((t) => pc.addTrack(t, micRef.current));
       pc.onicecandidate = (e) => {
@@ -108,14 +108,15 @@ export default function Call() {
   }
 
   return (
-    <div>
+    <div className="panel call-card">
+      <div className="call-fox">&#129418;</div>
       <h2>Voice call</h2>
-      <p>Status: {status}</p>
+      <p className="call-status">{status === 'connected' ? 'Connected! Say hello' : status}</p>
       <audio ref={audioRef} autoPlay />
-      <button onClick={toggleMute}>{muted ? 'Unmute' : 'Mute'}</button>{' '}
-      <Link to={`/chat/${partnerId}`}>End call</Link>
+      <div className="call-buttons">
+        <button onClick={toggleMute}>{muted ? 'Unmute' : 'Mute'}</button>
+        <Link className="end-call" to={`/chat/${partnerId}`}>End call</Link>
+      </div>
     </div>
   );
 }
-
-

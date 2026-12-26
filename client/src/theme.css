@@ -93,3 +93,23 @@ form:has(input[type='password'])::before {
 form.panel:has(input[type='password']) h2 { text-align: center; }
 form.panel:has(input[type='password']) h2::after { content: 'Hi friend! Ready to learn today?'; display: block; font-size: 1rem; font-weight: 500; color: var(--ink); }
 form.panel:has(input[type='password']) button { width: 100%; font-size: 1.2rem; margin-top: 8px; }
+
+/* forest design */
+.panel .messages { background: linear-gradient(#e3f6d8, #c4e8b4); border: 4px solid #6fbf73; border-radius: 24px; padding: 16px; }
+.panel .chat-header { background: #2f7d4a; border-radius: 20px; padding: 8px 18px; }
+.panel .chat-header h2, .panel .chat-header a { color: #fff; }
+.panel .chat-header h2::before { content: '\1F343  '; }
+.panel .send-row input { border: 3px solid #6fbf73; border-radius: 999px; }
+.panel .send-row button { border-radius: 999px; background: #2f9e55; }
+.call-card { max-width: 420px; margin: 24px auto; text-align: center; background: linear-gradient(#eaf9e0, #bfe6ae); border-color: #6fbf73; }
+.call-fox { font-size: 6rem; }
+.call-status { font-size: 1.3rem; font-weight: 700; color: #1f5c35; }
+.call-buttons { display: flex; gap: 12px; justify-content: center; }
+.call-buttons button, .end-call { font-size: 1.2rem; padding: 14px 28px; border-radius: 999px; }
+.end-call { background: #d64545; color: #fff; text-decoration: none; font-weight: 700; }
+
+/* forest fixes */
+.panel .rating-row button { background: transparent !important; box-shadow: none !important; padding: 2px !important; min-width: 0; font-size: 1.6rem; color: #e8a317 !important; }
+.panel .chat-header .button-link { background: #ffc857 !important; color: #1f3d2a !important; border-radius: 999px; }
+.panel .send-row input { border: 3px solid #6fbf73 !important; border-radius: 999px !important; }
+.panel:has(.chat-header) { border: 4px solid #6fbf73 !important; border-radius: 28px; }
