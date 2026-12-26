@@ -119,7 +119,7 @@ Open http://localhost:5173
 | Name | GitHub | Role | Work |
 |---|---|---|---|
 | Prosun Guha | [@prosunguha71-spec](https://github.com/prosunguha71-spec) | Owner | Built the first version, set up the database, calls and hosting |
-| Saheli | [@sahelirkvm07-cell](https://github.com/sahelirkvm07-cell) | Collaborator (invited) | Planned: testing, design and new features |
+| Saheli Mandal | [@sahelirkvm07-cell](https://github.com/sahelirkvm07-cell) | Collaborator (invited) | Planned: testing, design and new features |
 
 ## How we work together
 
