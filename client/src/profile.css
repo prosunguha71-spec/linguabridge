@@ -1,0 +1,33 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+body:has(.profile-card) { min-height: 100vh; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%237c3aed' opacity='.22'%3E%3Ccircle cx='110' cy='110' r='100'/%3E%3Cellipse cx='110' cy='110' rx='45' ry='100'/%3E%3Cpath d='M10 110H210M24 60H196M24 160H196M110 10V210'/%3E%3C/svg%3E") right 40px top 120px / 220px no-repeat fixed,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='120' fill='none' stroke='%237c3aed' opacity='.45'%3E%3Cpath d='M0 100C90 130 130 20 70 40S90 110 175 45' stroke-dasharray='5 6'/%3E%3Cpath d='M170 40L214 14L198 62L190 46Z' fill='%237c3aed'/%3E%3C/svg%3E") left 40px top 190px / 200px no-repeat fixed,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 700' preserveAspectRatio='none'%3E%3Cpath d='M0 430C260 340 440 640 780 590S1200 270 1440 320V700H0Z' fill='%23c4b0f0' opacity='.55'/%3E%3Cpath d='M0 560C320 480 560 720 920 640S1270 450 1440 480V700H0Z' fill='%23a78bfa' opacity='.5'/%3E%3C/svg%3E") center / cover fixed,
+  linear-gradient(160deg, #f7f2ff, #e7dbfc) fixed !important; }
+body:has(.profile-card)::before, body:has(.profile-card)::after { display: none !important; }
+body:has(.profile-card) * { font-family: 'Poppins', sans-serif; }
+body:has(.profile-card) nav { background: linear-gradient(100deg, #2e1065, #5b21b6 60%, #3b1a80) !important; border-bottom: 1px solid #a78bfa !important; }
+body:has(.profile-card) nav > :first-child { border: none !important; }
+body:has(.profile-card) nav > :first-child::before { content: '\1F4D6'; margin-right: 10px; }
+div.panel.profile-card { max-width: 520px; margin: 40px auto; padding: 32px; text-align: center; color: #f5f0ff; background: radial-gradient(circle at 95% 100%, #6d28d9, transparent 50%), linear-gradient(155deg, #1f1038, #361a66) !important; border: 1px solid rgba(255,255,255,.6) !important; border-radius: 28px; box-shadow: 0 18px 45px rgba(91,33,182,.35) !important; }
+.profile-card .profile-head { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.profile-card .initial { width: 92px; height: 92px; flex: 0 0 92px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.6rem; font-weight: 700; background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+div.panel.profile-card h2 { color: #fff; font-size: 2rem; margin: 0; overflow-wrap: anywhere; }
+div.panel.profile-card :is(p, strong) { color: #f5f0ff; }
+div.panel.profile-card p:has(.icon) { border-top: 1px solid rgba(196,181,253,.3); padding-top: 18px; margin-top: 18px; font-size: 1.15rem; }
+div.panel.profile-card a.profile-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 260px; min-height: 48px; border-radius: 999px; color: #fff; text-decoration: none; font-weight: 500; background: linear-gradient(135deg, #6d28d9, #7e22ce); border: 1px solid #a78bfa; box-shadow: 0 6px 18px rgba(139,92,246,.4); }
+
+/* highlights, lines and four sparkles */
+div.panel.profile-card p:has(.icon) { border-top: 1px solid rgba(196,181,253,.55) !important; padding-top: 22px; margin-top: 22px; }
+div.panel.profile-card p strong { color: #fff; font-size: 1.25rem; font-weight: 700; background: rgba(167,139,250,.35); border-radius: 10px; padding: 2px 12px; }
+div.panel.profile-card a.profile-btn { min-width: 290px; min-height: 54px; margin-top: 4px; font-size: 1.05rem; }
+div.panel.profile-card a.profile-btn:hover { filter: brightness(1.15); }
+html:has(.profile-card)::after {
+  content: ''; position: fixed; inset: 0; pointer-events: none;
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237c3aed'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E");
+  background-image: var(--star), var(--star), var(--star), var(--star);
+  background-repeat: no-repeat;
+  background-position: 22% 55%, 16% 84%, 78% 83%, 96% 64%;
+  background-size: 26px, 22px, 22px, 28px;
+}
+@media (max-width: 760px) { html:has(.profile-card)::after { display: none; } }
