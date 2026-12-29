@@ -1,3 +1,4 @@
+﻿import "../matches.css";
 import { useEffect, useState } from "react";
 import useAuth from "../hooks/useAuth";
 import { getMatches } from "../services/match";
@@ -16,7 +17,7 @@ export default function Matches() {
   }, []);
 
   return (
-    <div className="panel wide">
+    <div className="partners-page panel wide">
       <h2>Language partners</h2>
       {profile && (
         <p>
@@ -33,3 +34,5 @@ export default function Matches() {
     </div>
   );
 }
+
+
