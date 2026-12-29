@@ -59,9 +59,11 @@ export default function Register() {
       {error && <p className="error">{error}</p>}
       {notice && <p className="notice">{notice}</p>}
       <button disabled={busy}>{busy ? "Creating..." : "Create account"}</button>
+      <p><a href="/privacy.html">Privacy</a></p>
       <p>Already have an account? <Link to="/login">Log in</Link></p>
     </form>
   );
 }
+
 
 
