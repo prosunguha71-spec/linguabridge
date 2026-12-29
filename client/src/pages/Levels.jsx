@@ -14,6 +14,11 @@ const LEVELS = [
   ['Nature', '☀️ sun,🌙 moon,⭐ star,🌳 tree,🌸 flower'],
   ['Travel', '🚗 car,🚌 bus,🚆 train,✈️ plane,🚲 bicycle'],
   ['Actions', '🏃 run,😴 sleep,🍽️ eat,📖 read,🎤 sing'],
+  ['Clothes', '👕 shirt,👖 trousers,👗 dress,👟 shoe,🧢 cap'],
+  ['Weather', '🌧️ rain,☁️ cloud,❄️ snow,🌈 rainbow,🔥 fire'],
+  ['Wild animals', '🦁 lion,🐯 tiger,🐘 elephant,🐒 monkey,🐻 bear'],
+  ['Things', '⚽ ball,🔑 key,📱 phone,⏰ clock,☂️ umbrella'],
+  ['Vegetables', '🥕 carrot,🥔 potato,🍅 tomato,🧅 onion,🌽 corn'],
 ].map(([title, list]) => ({
   title,
   words: list.split(',').map((w) => {
@@ -51,8 +56,8 @@ function Fox({ text }) {
   );
 }
 
-// Steps: levels 1-5, test 1, levels 6-10, test 2
-const STEPS = [0, 1, 2, 3, 4, 'test1', 5, 6, 7, 8, 9, 'test2'];
+// Steps: a test after every 5 levels
+const STEPS = [0, 1, 2, 3, 4, 'test1', 5, 6, 7, 8, 9, 'test2', 10, 11, 12, 13, 14, 'test3'];
 
 export default function Levels() {
   const { profile } = useAuth();
@@ -82,7 +87,7 @@ export default function Levels() {
   function open(index) {
     const step = STEPS[index];
     const isTest = typeof step !== 'number';
-    const from = step === 'test1' ? 0 : 5;
+    const from = isTest ? (Number(step.slice(4)) - 1) * 5 : 0;
     const words = isTest
       ? LEVELS.slice(from, from + 5).flatMap((l) => l.words)
       : LEVELS[step].words;
@@ -124,7 +129,7 @@ export default function Levels() {
           <p key={s}>
             <button disabled={i > done} onClick={() => open(i)} style={{ minWidth: 220 }}>
               {i < done ? '⭐ ' : i > done ? '🔒 ' : '▶ '}
-              {typeof s === 'number' ? `Level ${s + 1}: ${LEVELS[s].title}` : `🏆 Test ${s === 'test1' ? 1 : 2}`}
+              {typeof s === 'number' ? `Level ${s + 1}: ${LEVELS[s].title}` : `🏆 Test ${s.slice(4)}`}
             </button>
           </p>
         ))}
