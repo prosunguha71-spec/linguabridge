@@ -11,7 +11,9 @@ import "../voice.css";
 import "../social.css";
 import "../extras.css";
 import "../chat-glass.css";
+import "../chat-dream.css";
 import PartnerList from "../components/PartnerList";
+import PartnerProfile from "../components/PartnerProfile";
 
 export default function Chat() {
   const { partnerId } = useParams();
@@ -19,6 +21,7 @@ export default function Chat() {
     <div className="chat-layout">
       <PartnerList activeId={partnerId} />
       <ChatRoom key={partnerId} />
+      <PartnerProfile key={'profile-' + partnerId} partnerId={partnerId} />
     </div>
   );
 }
@@ -131,6 +134,8 @@ function ChatRoom() {
     </div>
   );
 }
+
+
 
 
 
