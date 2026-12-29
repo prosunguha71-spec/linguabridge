@@ -6,6 +6,7 @@ export default function Register() {
   const navigate = useNavigate();
   const [fullName, setFullName] = useState("");
   const [birthDate, setBirthDate] = useState("");
+  const [parentEmail, setParentEmail] = useState("");
   const age = birthDate ? Math.floor((Date.now() - new Date(birthDate)) / 31557600000) : null;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,7 +21,7 @@ export default function Register() {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: { full_name: fullName, birth_date: birthDate } },
+      options: { data: { full_name: fullName, birth_date: birthDate, parent_email: age < 18 ? parentEmail : null } },
     });
     setBusy(false);
     if (error) {
@@ -51,9 +52,9 @@ export default function Register() {
         <input type="date" max={new Date().toISOString().slice(0, 10)} value={birthDate} onChange={(e) => setBirthDate(e.target.value)} required />
       </label>
       {age !== null && age < 18 && (
-        <label className="field">
+        <><label className="field">Parent email<input type="email" value={parentEmail} onChange={(e) => setParentEmail(e.target.value)} required /></label><label className="field">
           <span><input type="checkbox" required /> My parent or guardian is here and agrees.</span>
-        </label>
+        </label></>
       )}
       {error && <p className="error">{error}</p>}
       {notice && <p className="notice">{notice}</p>}
@@ -62,4 +63,5 @@ export default function Register() {
     </form>
   );
 }
+
 
