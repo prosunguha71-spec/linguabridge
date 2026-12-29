@@ -50,3 +50,13 @@ div.panel.chat-glass .starters button { background: rgba(255,255,255,.1) !import
 .partner-list .avatar { display: flex; align-items: center; justify-content: center; flex: 0 0 40px; height: 40px; border-radius: 50%; background: #a100e0; font-weight: 700; }
 .partner-list small { display: block; color: #cdbfe6; }
 @media (max-width: 760px) { .chat-layout { flex-direction: column; align-items: stretch; } .partner-list { width: 100%; max-height: 220px; } }
+
+/* partner profile */
+.chat-layout { max-width: 1320px; flex-wrap: wrap; }
+.chat-layout > .chat-glass { flex-basis: 420px; }
+.partner-profile { width: 220px; box-sizing: border-box; padding: 20px 16px; border-radius: 24px; text-align: center; background: linear-gradient(160deg, #17121f, #2a1640); color: #f3eefc; }
+.partner-profile h3 { color: #fff; margin: 10px 0 14px; }
+.partner-profile small { display: block; color: #cdbfe6; }
+.partner-profile .big-avatar { width: 84px; height: 84px; margin: 0 auto; border-radius: 50%; background: #a100e0; display: flex; align-items: center; justify-content: center; font-size: 2.4rem; font-weight: 700; }
+@media (max-width: 1100px) { .partner-profile { width: 100%; } }
+@media (max-width: 760px) { .chat-layout { flex-wrap: nowrap; } .chat-layout > .chat-glass { flex-basis: auto; } }
