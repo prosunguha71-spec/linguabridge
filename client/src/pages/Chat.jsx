@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import useChat from "../hooks/useChat";
@@ -10,6 +10,7 @@ import RatingStars from "../components/RatingStars";
 import "../voice.css";
 import "../social.css";
 import "../extras.css";
+import "../chat-glass.css";
 
 export default function Chat() {
   const { partnerId } = useParams();
@@ -64,7 +65,7 @@ export default function Chat() {
   }
 
   return (
-    <div className="panel wide">
+    <div className="panel wide chat-glass">
       <div className="chat-header">
         <h2>{partner?.full_name ?? "Chat"}</h2>
         <div className="chat-actions">
@@ -82,13 +83,12 @@ export default function Chat() {
       <div className="messages">
         {messages.length === 0 && <p>Say hello. Write in either language.</p>}
         {messages.map((m) => (
-          <MessageBubble
-            key={m.id}
+          <div key={m.id} className={m.sender_id === user.id ? "row mine" : "row theirs"}><MessageBubble
             message={m}
             mine={m.sender_id === user.id}
             translateTo={profile?.teach_language}
             listenLang={speechCode(partner?.teach_language)}
-          />
+          /></div>
         ))}
         <div ref={bottomRef} />
       </div>
@@ -112,3 +112,4 @@ export default function Chat() {
     </div>
   );
 }
+
