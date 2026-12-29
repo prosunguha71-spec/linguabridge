@@ -1,5 +1,6 @@
-import { Link } from "react-router-dom";
+﻿import { Link } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
+import "../profile.css";
 import { languageName } from "../data/languages";
 
 export default function Profile() {
@@ -7,20 +8,21 @@ export default function Profile() {
   if (!profile) return <p className="center">Loading profile...</p>;
 
   return (
-    <div className="panel">
-      <h2>{profile.full_name}</h2>
+    <div className="panel profile-card">
+      <div className="profile-head"><span className="initial">{(profile.full_name ?? "?").charAt(0).toUpperCase()}</span><h2>{profile.full_name}</h2></div>
       {profile.city && <p>City: {profile.city}</p>}
       <p>
-        I can teach: <strong>{languageName(profile.teach_language)}</strong>{" "}
+        <span className="icon" aria-hidden="true">&#127891;</span> I can teach: <strong>{languageName(profile.teach_language)}</strong>{" "}
         {profile.teach_verified
           ? <span className="badge">Verified teacher</span>
           : "(not verified yet)"}
       </p>
       {!profile.teach_verified && (
-        <p><Link to="/voice-test">Take the voice test</Link></p>
+        <p><Link className="profile-btn" to="/voice-test"><span aria-hidden="true">&#127897;</span> Take the voice test</Link></p>
       )}
-      <p>I want to learn: <strong>{languageName(profile.learn_language)}</strong></p>
-      <Link to="/onboarding">Change languages</Link>
+      <p><span className="icon" aria-hidden="true">&#128214;</span> I want to learn: <strong>{languageName(profile.learn_language)}</strong></p>
+      <Link className="profile-btn" to="/onboarding"><span aria-hidden="true">&#127760;</span> Change languages</Link>
     </div>
   );
 }
+
