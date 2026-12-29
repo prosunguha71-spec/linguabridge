@@ -90,6 +90,14 @@ export default function Chat() {
             listenLang={speechCode(partner?.teach_language)}
           /></div>
         ))}
+        {messages.length === 0 && (
+          <div className="starters">
+            {(profile?.learn_language === "es"
+              ? ["\u00a1Hola! Mucho gusto en conocerle.", "\u00bfC\u00f3mo est\u00e1 usted hoy?", "\u00bfPodr\u00eda contarme un poco sobre usted?"]
+              : ["Hello! It's nice to meet you.", "How are you today?", "Could you tell me a little about yourself?"]
+            ).map((q) => <button type="button" key={q} onClick={() => setText(q)}>{q}</button>)}
+          </div>
+        )}
         <div ref={bottomRef} />
       </div>
 
@@ -112,4 +120,5 @@ export default function Chat() {
     </div>
   );
 }
+
 

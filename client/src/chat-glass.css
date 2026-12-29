@@ -35,3 +35,6 @@ div.panel.chat-glass::after {
 @media (prefers-reduced-motion: reduce) { div.panel.chat-glass::before, div.panel.chat-glass::after { animation: none; opacity: .25; } }
 
 
+
+div.panel.chat-glass .starters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+div.panel.chat-glass .starters button { background: rgba(255,255,255,.1) !important; color: #fff !important; border: 1px solid rgba(217,201,255,.4) !important; border-radius: 999px; box-shadow: none !important; font-size: 1rem; }
