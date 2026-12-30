@@ -12,6 +12,7 @@ import "../social.css";
 import "../extras.css";
 import "../chat-glass.css";
 import "../chat-dream.css";
+import "../chat-story.css";
 import PartnerList from "../components/PartnerList";
 import PartnerProfile from "../components/PartnerProfile";
 
@@ -134,6 +135,7 @@ function ChatRoom() {
     </div>
   );
 }
+
 
 
 
