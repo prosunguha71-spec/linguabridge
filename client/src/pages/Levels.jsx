@@ -1,4 +1,5 @@
-﻿import '../level-map.css';
+﻿import { remember, addReview } from '../services/mistakes';
+import '../level-map.css';
 import { PlayGame, Confetti } from '../components/PlayGames';
 import '../levels.css';
 import { useEffect, useState } from 'react';
@@ -107,14 +108,14 @@ export default function Levels() {
     setGame({
       index, isTest, words,
       learning: !isTest,
-      questions: makeQuestions(words, isTest ? 10 : 5),
+      questions: isTest ? makeQuestions(words, 10) : addReview(key, makeQuestions(words, 5), LEVELS.flatMap((l) => l.words)),
       n: 0, score: 0, message: '',
     });
   }
 
   function answer(option) {
     const q = game.questions[game.n];
-    const correct = option.word === q.word;
+    const correct = option.word === q.word; remember(key, q.word, correct);
     say(correct ? 'Great job!' : `It was ${q.word}`);
     setGame({
       ...game,
@@ -172,7 +173,7 @@ export default function Levels() {
         <>
           <p>Question {game.n + 1} of {total}</p>
           <div style={{ fontSize: 96 }}>{q.pic}</div>
-          <Fox text={game.message || 'What is this?'} />
+          <Fox text={[game.message, q.review ? 'You missed this one before. What is it?' : !game.message && 'What is this?'].filter(Boolean).join(' ')} />
           {q.options.map((o) => (
             <p key={o.word}>
               <button onClick={() => answer(o)} style={{ minWidth: 180 }}>{o.word}</button>
@@ -190,6 +191,7 @@ export default function Levels() {
     </div>
   );
 }
+
 
 
 
