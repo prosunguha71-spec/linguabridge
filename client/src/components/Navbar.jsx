@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+﻿import { Link, useNavigate } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import { supabase } from "../services/supabase";
 
@@ -8,7 +8,7 @@ export default function Navbar() {
 
   async function logout() {
     await supabase.auth.signOut();
-    navigate("/login");
+    navigate("/");
   }
 
   return (
@@ -25,3 +25,4 @@ export default function Navbar() {
     </nav>
   );
 }
+

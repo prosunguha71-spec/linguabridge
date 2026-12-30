@@ -21,3 +21,9 @@ html body form.login-card button { min-height: 52px; background: linear-gradient
 html body form.login-card button::before { content: '\27A4'; margin-right: 10px; }
 html body form.login-card p.error { color: #ff7eb6 !important; }
 html body form.login-card p.error::before { content: '\26A0\FE0F'; margin-right: 8px; }
+
+html body form.panel.login-card::before { animation: login-fox 3.2s ease-in-out infinite; }
+html body form.login-card button::before { display: inline-block; animation: login-nudge .7s ease-in-out infinite alternate; }
+@keyframes login-fox { 0%, 100% { transform: translate(0, 0) rotate(0); } 20% { transform: translateY(-18px) rotate(-8deg); } 40% { transform: translateY(0) scale(1.05, .95); } 60% { transform: translateX(14px) rotate(12deg); } 80% { transform: translateX(-14px) rotate(-12deg); } }
+@keyframes login-nudge { to { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { html body form.panel.login-card::before, html body form.login-card button::before { animation: none; } }
