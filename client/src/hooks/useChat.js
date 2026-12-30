@@ -1,3 +1,4 @@
+﻿import { markPractice } from "../services/spelling";
 import { useCallback, useEffect, useState } from "react";
 import useAuth from "./useAuth";
 import { supabase } from "../services/supabase";
@@ -25,10 +26,10 @@ export default function useChat(partnerId) {
     };
   }, [userId, partnerId]);
 
-  const send = useCallback(async (text) => {
+  const send = useCallback(async (text, practise) => {
     setError("");
     try {
-      const msg = await sendMessage(userId, partnerId, text);
+      const msg = await sendMessage(userId, partnerId, text); if (practise) markPractice(msg.id, text, practise);
       setMessages((prev) => (prev.some((m) => m.id === msg.id) ? prev : [...prev, msg]));
       return true;
     } catch (e) {
@@ -39,3 +40,5 @@ export default function useChat(partnerId) {
 
   return { messages, send, error };
 }
+
+

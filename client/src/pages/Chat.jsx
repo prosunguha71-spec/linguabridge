@@ -1,10 +1,12 @@
-﻿import { useEffect, useRef, useState } from "react";
+﻿import { useWrongWords } from "../services/wrongWords";
+import { useSpellNotes } from "../services/spelling";
+import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import useChat from "../hooks/useChat";
 import { supabase } from "../services/supabase";
 import { getRating, rateUser, reportUser, REPORT_REASONS } from "../services/ratings";
-import { speechCode } from "../data/languages";
+import { speechCode, languageName } from "../data/languages";
 import MessageBubble from "../components/MessageBubble";
 import RatingStars from "../components/RatingStars";
 import "../voice.css";
@@ -32,11 +34,11 @@ function ChatRoom() {
   const { messages, send, error } = useChat(partnerId);
   const [partner, setPartner] = useState(null);
   const [rating, setRating] = useState({ average: null, count: 0, mine: 0 });
-  const [text, setText] = useState("");
+  const [text, setText] = useState(""); const [practising, setPractising] = useState(true);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
   const [reason, setReason] = useState("spam");
-  const bottomRef = useRef(null);
+  const bottomRef = useRef(null); useWrongWords(partnerId); const notes = useSpellNotes(partnerId);
 
   useEffect(() => {
     supabase.from("profiles").select("full_name, teach_language").eq("id", partnerId).maybeSingle()
@@ -53,7 +55,7 @@ function ChatRoom() {
     const content = text.trim();
     if (!content) return;
     setSending(true);
-    if (await send(content)) setText("");
+    if (await send(content, practising ? profile?.learn_language : null)) setText("");
     setSending(false);
   }
 
@@ -102,7 +104,7 @@ function ChatRoom() {
             mine={m.sender_id === user.id}
             translateTo={profile?.teach_language}
             listenLang={speechCode(partner?.teach_language)}
-          /></div>
+          />{notes[m.id] && <p className="spell-note">{notes[m.id]}</p>}</div>
         ))}
         {messages.length === 0 && (
           <div className="starters">
@@ -117,6 +119,7 @@ function ChatRoom() {
 
       {error && <p className="error">{error}</p>}
       {notice && <p className="notice">{notice}</p>}
+      <label className="practice-switch"><input type="checkbox" checked={practising} onChange={(e) => setPractising(e.target.checked)} /> Practising {languageName(profile?.learn_language)}</label>
       <form className="send-row" onSubmit={handleSend}>
         <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a message" maxLength={1000} />
         <button disabled={sending || !text.trim()}>Send</button>
@@ -134,6 +137,9 @@ function ChatRoom() {
     </div>
   );
 }
+
+
+
 
 
 
