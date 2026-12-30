@@ -1,6 +1,8 @@
 ﻿-- Run after all_in_one.sql and realtime_policies.sql. Safe to run again.
 alter table public.profiles add column if not exists is_adult boolean not null default false;
 alter table public.profiles add column if not exists level_done int not null default 0;
+alter table public.profiles add column if not exists common_languages text[] not null default '{}';
+grant update (common_languages) on public.profiles to authenticated;
 grant update (level_done) on public.profiles to authenticated;
 
 create or replace function public.is_adult(uid uuid) returns boolean

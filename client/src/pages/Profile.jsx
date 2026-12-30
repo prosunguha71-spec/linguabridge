@@ -21,6 +21,7 @@ export default function Profile() {
         <p><Link className="profile-btn" to="/voice-test"><span aria-hidden="true">&#127897;</span> Take the voice test</Link></p>
       )}
       <p><span className="icon" aria-hidden="true">&#128214;</span> I want to learn: <strong>{languageName(profile.learn_language)}</strong></p>
+      <p>I can chat in: <strong>{profile.common_languages?.join(", ") || "Not chosen"}</strong></p>
       <Link className="profile-btn" to="/onboarding"><span aria-hidden="true">&#127760;</span> Change languages</Link>
     </div>
   );
