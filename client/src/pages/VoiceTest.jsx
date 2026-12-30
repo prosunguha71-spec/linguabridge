@@ -1,3 +1,4 @@
+﻿import "../voice-design.css";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
@@ -50,7 +51,7 @@ export default function VoiceTest() {
 
   if (result) {
     return (
-      <div className={`panel wide ${result.passed ? "pass" : "fail"}`}>
+      <div className={`panel wide voice-card ${result.passed ? "pass" : "fail"}`}>
         <h2>{result.passed ? "You are a verified teacher" : "Not passed yet"}</h2>
         <p>Total score: <strong>{result.totalScore}</strong> (pass mark {result.passMark})</p>
         <ul className="scores">
@@ -67,7 +68,7 @@ export default function VoiceTest() {
 
   if (profile.teach_verified) {
     return (
-      <div className="panel">
+      <div className="panel voice-card">
         <h2>Already verified</h2>
         <p>You are a verified {languageName(language)} teacher.</p>
         <Link to="/profile">Back to profile</Link>
@@ -78,7 +79,7 @@ export default function VoiceTest() {
   const ready = reading.audioBlob && speaking.audioBlob && !busy;
 
   return (
-    <div className="panel wide">
+    <div className="panel wide voice-card">
       <h2>{languageName(language)} voice test</h2>
       <p>Find a quiet place. Record two short answers in {languageName(language)}.</p>
 
@@ -97,3 +98,5 @@ export default function VoiceTest() {
     </div>
   );
 }
+
+
