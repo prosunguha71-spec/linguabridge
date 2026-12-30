@@ -1,4 +1,5 @@
-﻿import { PlayGame, Confetti } from '../components/PlayGames';
+﻿import '../level-map.css';
+import { PlayGame, Confetti } from '../components/PlayGames';
 import '../levels.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -137,7 +138,7 @@ export default function Levels() {
       <div className="panel wide levels-card" style={{ textAlign: 'center' }}>
         <h2>🦊 Your English path</h2>
         <p>Finish a level to unlock the next one.</p>
-        {STEPS.map((s, i) => (
+        <div className="level-map">{STEPS.map((s, i) => (
           <p key={s}>
             <button className={i === done ? "current" : ""} disabled={i > done} onClick={() => open(i)} style={{ minWidth: 220 }}>
               {i < done ? '⭐ ' : i > done ? '🔒 ' : '▶ '}
@@ -145,7 +146,7 @@ export default function Levels() {
             </button>
           </p>
         ))}
-        <Link to="/lessons">Back to lessons</Link>
+        </div><Link to="/lessons">Back to lessons</Link>
       </div>
     );
   }
@@ -189,5 +190,6 @@ export default function Levels() {
     </div>
   );
 }
+
 
 
