@@ -1,0 +1,30 @@
+﻿html body div.panel.levels-card:has(.level-map) { max-width: 920px; }
+.level-map { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-flow: row dense; row-gap: 34px; padding: 30px 0; }
+.level-map > p { position: relative; display: flex; justify-content: center; margin: 0 !important; }
+.level-map > p:nth-child(12n+7) { grid-column: 6; }
+.level-map > p:nth-child(12n+8) { grid-column: 5; }
+.level-map > p:nth-child(12n+9) { grid-column: 4; }
+.level-map > p:nth-child(12n+10) { grid-column: 3; }
+.level-map > p:nth-child(12n+11) { grid-column: 2; }
+.level-map > p:nth-child(12n+12) { grid-column: 1; }
+.level-map > p::after { content: ''; position: absolute; top: 50%; left: calc(50% + 50px); width: calc(100% - 100px); border-top: 5px dotted #fcd34d; }
+.level-map > p:nth-child(12n+6)::after, .level-map > p:nth-child(12n+7)::after { display: none; }
+html body .levels-card .level-map button { min-width: 0 !important; width: 100px; height: 100px; padding: 6px !important; border-radius: 50% !important; white-space: normal; line-height: 1.25; font-size: .75rem; font-weight: 700; border: 4px solid #fff !important; background: radial-gradient(circle at 30% 25%, #ff9ecb, #c2338a) !important; animation: float 2.4s ease-in-out infinite alternate; }
+html body .levels-card .level-map > p:nth-child(n+7) button { background: radial-gradient(circle at 30% 25%, #7dd3fc, #0369a1) !important; }
+html body .levels-card .level-map > p:nth-child(n+13) button { background: radial-gradient(circle at 30% 25%, #86efac, #15803d) !important; }
+html body .levels-card .level-map > p:nth-child(n+19) button { background: radial-gradient(circle at 30% 25%, #fdba74, #c2410c) !important; }
+html body .levels-card .level-map > p:nth-child(n+25) button { background: radial-gradient(circle at 30% 25%, #c4b5fd, #6d28d9) !important; }
+html body .levels-card .level-map > p:nth-child(6n) button { border-color: #fcd34d !important; border-radius: 28px !important; }
+html body .levels-card .level-map > p:nth-child(2n) button { animation-delay: -1.2s; }
+html body .levels-card .level-map button:disabled { filter: saturate(.45) brightness(.8); }
+html body .levels-card .level-map button.current { animation: hello .8s ease-in-out infinite alternate; box-shadow: 0 0 24px 8px #fcd34d !important; }
+.level-map > p:has(.current)::before { content: '\1F98A'; position: absolute; top: -34px; font-size: 2.4rem; z-index: 2; animation: float .9s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(5px); } to { transform: translateY(-7px); } }
+@keyframes hello { from { transform: scale(1); } to { transform: scale(1.12); } }
+@media (max-width: 700px) {
+  .level-map { grid-template-columns: repeat(3, 1fr); }
+  .level-map > p:nth-child(n) { grid-column: auto; }
+  .level-map > p::after { display: none; }
+  html body .levels-card .level-map button { width: 88px; height: 88px; font-size: .68rem; }
+}
+@media (prefers-reduced-motion: reduce) { .level-map button, .level-map > p::before { animation: none !important; } }

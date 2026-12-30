@@ -1,0 +1,15 @@
+﻿.fox-friend { font-size: 4.5rem; animation: bob 1.2s ease-in-out infinite alternate; }
+.fox-says { font-size: 1.4rem; font-weight: 700; }
+.play-field { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px; min-height: 280px; padding: 24px 8px; }
+html body .levels-card .play-field button.toy { min-width: 96px !important; width: 96px; height: 96px; font-size: 3rem; padding: 0 !important; border-radius: 50% !important; animation: bob 1.8s ease-in-out infinite alternate; }
+html body .levels-card .play-field.kind0 button.toy { height: 116px; background: radial-gradient(circle at 30% 25%, #fff, #ff7eb6) !important; }
+html body .levels-card .play-field.kind1 button.toy { background: radial-gradient(circle at 30% 25%, #fff, #67d4ff) !important; animation-name: swim; }
+html body .levels-card .play-field.kind2 button.toy { background: radial-gradient(circle at 30% 25%, #fff, #ffd166) !important; animation-name: spin; }
+html body .levels-card .play-field button.popped { visibility: hidden; }
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 3000; }
+.confetti i { position: absolute; top: -20px; width: 10px; height: 16px; border-radius: 3px; animation: fall 2.6s ease-in forwards; }
+@keyframes bob { from { transform: translateY(12px); } to { transform: translateY(-12px); } }
+@keyframes swim { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@keyframes spin { from { transform: rotate(-12deg) translateY(8px); } to { transform: rotate(12deg) translateY(-8px); } }
+@keyframes fall { to { transform: translateY(105vh) rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .fox-friend, html body .levels-card .play-field button.toy { animation: none !important; } .confetti { display: none; } }

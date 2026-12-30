@@ -1,4 +1,6 @@
-﻿import '../levels.css';
+﻿import '../level-map.css';
+import { PlayGame, Confetti } from '../components/PlayGames';
+import '../levels.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
@@ -20,6 +22,16 @@ const LEVELS = [
   ['Wild animals', '🦁 lion,🐯 tiger,🐘 elephant,🐒 monkey,🐻 bear'],
   ['Things', '⚽ ball,🔑 key,📱 phone,⏰ clock,☂️ umbrella'],
   ['Vegetables', '🥕 carrot,🥔 potato,🍅 tomato,🧅 onion,🌽 corn'],
+  ['Farm', '\u{1F437} pig,\u{1F434} horse,\u{1F411} sheep,\u{1F986} duck,\u{1F414} hen'],
+  ['Sea', '\u{1F419} octopus,\u{1F980} crab,\u{1F433} whale,\u{1F42C} dolphin,\u{1F422} turtle'],
+  ['Toys', '\u{1FA81} kite,\u{1F9F8} teddy,\u{1F916} robot,\u{1F941} drum,\u{1FA80} yo-yo'],
+  ['Treats', '\u{1F370} cake,\u{1F36A} cookie,\u{1F369} donut,\u{1F36B} chocolate,\u{1F36C} candy'],
+  ['Shapes', '\u{1F53A} triangle,\u{1F7E6} square,\u{26AA} circle,\u{2764}\u{FE0F} heart,\u{1F48E} diamond'],
+  ['Helpers', '\u{1F46E} police,\u{1F9D1}\u{200D}\u{1F373} chef,\u{1F9D1}\u{200D}\u{2695}\u{FE0F} doctor,\u{1F9D1}\u{200D}\u{1F3EB} teacher,\u{1F9D1}\u{200D}\u{1F33E} farmer'],
+  ['Music', '\u{1F3B8} guitar,\u{1F3B9} piano,\u{1F3BB} violin,\u{1F3BA} trumpet,\u{1F514} bell'],
+  ['Bathroom', '\u{1FAA5} toothbrush,\u{1F9FC} soap,\u{1F6C1} bathtub,\u{1FA9E} mirror,\u{1F6BF} shower'],
+  ['Tiny friends', '\u{1F41D} bee,\u{1F98B} butterfly,\u{1F41C} ant,\u{1F41E} ladybird,\u{1F577}\u{FE0F} spider'],
+  ['Space', '\u{1F680} rocket,\u{1F30D} earth,\u{1FA90} planet,\u{1F469}\u{200D}\u{1F680} astronaut,\u{2604}\u{FE0F} comet'],
 ].map(([title, list]) => ({
   title,
   words: list.split(',').map((w) => {
@@ -58,7 +70,7 @@ function Fox({ text }) {
 }
 
 // Steps: a test after every 5 levels
-const STEPS = [0, 1, 2, 3, 4, 'test1', 5, 6, 7, 8, 9, 'test2', 10, 11, 12, 13, 14, 'test3'];
+const STEPS = [0, 1, 2, 3, 4, 'test1', 5, 6, 7, 8, 9, 'test2', 10, 11, 12, 13, 14, 'test3', 15, 16, 17, 18, 19, 'test4', 20, 21, 22, 23, 24, 'test5'];
 
 export default function Levels() {
   const { profile } = useAuth();
@@ -126,7 +138,7 @@ export default function Levels() {
       <div className="panel wide levels-card" style={{ textAlign: 'center' }}>
         <h2>🦊 Your English path</h2>
         <p>Finish a level to unlock the next one.</p>
-        {STEPS.map((s, i) => (
+        <div className="level-map">{STEPS.map((s, i) => (
           <p key={s}>
             <button className={i === done ? "current" : ""} disabled={i > done} onClick={() => open(i)} style={{ minWidth: 220 }}>
               {i < done ? '⭐ ' : i > done ? '🔒 ' : '▶ '}
@@ -134,7 +146,7 @@ export default function Levels() {
             </button>
           </p>
         ))}
-        <Link to="/lessons">Back to lessons</Link>
+        </div><Link to="/lessons">Back to lessons</Link>
       </div>
     );
   }
@@ -145,7 +157,7 @@ export default function Levels() {
 
   return (
     <div className="panel wide levels-card" style={{ textAlign: 'center' }}>
-      {game.learning ? (
+      {game.playing ? (<PlayGame words={game.words} kind={game.index % 3} say={say} onDone={() => setGame({ ...game, playing: false })} />) : game.learning ? (
         <>
           <Fox text="Hello! Tap a word to hear it." />
           {game.words.map((w) => (
@@ -154,7 +166,7 @@ export default function Levels() {
               <button onClick={() => say(w.word)}>🔊 {w.word}</button>
             </p>
           ))}
-          <button onClick={() => setGame({ ...game, learning: false })}>I am ready!</button>
+          <button onClick={() => setGame({ ...game, learning: false, playing: true })}>I am ready!</button>
         </>
       ) : q ? (
         <>
@@ -169,7 +181,7 @@ export default function Levels() {
         </>
       ) : (
         <>
-          <h2>{passed ? '🏆 ' : ''}{game.score} out of {total}</h2>
+          {passed && <Confetti />}<h2>{passed ? '🏆 ' : ''}{game.score} out of {total}</h2>
           <Fox text={passed ? 'You did it! You have improved so much!' : 'Good try! Let us practise again.'} />
           <button onClick={() => finish(passed)}>Continue</button>
         </>
@@ -178,4 +190,6 @@ export default function Levels() {
     </div>
   );
 }
+
+
 
