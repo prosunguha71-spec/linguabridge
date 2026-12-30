@@ -13,6 +13,26 @@ const TASKS = {
     en: ["Hello, nice to meet you.", "What do you like to do?", "What is your favourite food?", "Tell me about your city.", "It was lovely talking to you."],
     es: ["Hola, mucho gusto.", "\u00bfQu\u00e9 le gusta hacer?", "\u00bfCu\u00e1l es su comida favorita?", "H\u00e1bleme de su ciudad.", "Fue un placer hablar con usted."],
   },
+  "At the shop": {
+    en: ["Hello, I am looking for a shirt.", "Do you have this in blue?", "May I try it on?", "How much does it cost?", "I will take it, thank you."],
+    es: ["Hola, busco una camisa.", "\u00bfLa tiene en azul?", "\u00bfPuedo prob\u00e1rmela?", "\u00bfCu\u00e1nto cuesta?", "Me la llevo, gracias."],
+  },
+  "At school": {
+    en: ["Good morning, teacher.", "Could you repeat that, please?", "I have a question.", "May I borrow a pencil?", "See you tomorrow."],
+    es: ["Buenos d\u00edas, profesor.", "\u00bfPuede repetir, por favor?", "Tengo una pregunta.", "\u00bfMe presta un l\u00e1piz?", "Hasta ma\u00f1ana."],
+  },
+  "See a doctor": {
+    en: ["Good morning, doctor.", "I have a headache.", "It started yesterday.", "What should I do?", "Thank you, doctor."],
+    es: ["Buenos d\u00edas, doctor.", "Me duele la cabeza.", "Empez\u00f3 ayer.", "\u00bfQu\u00e9 debo hacer?", "Gracias, doctor."],
+  },
+  "Talk about family": {
+    en: ["Do you have a big family?", "I live with my parents.", "Do you have any brothers or sisters?", "What does your family enjoy?", "Your family sounds lovely."],
+    es: ["\u00bfTiene una familia grande?", "Vivo con mis padres.", "\u00bfTiene hermanos?", "\u00bfQu\u00e9 le gusta a su familia?", "Su familia parece encantadora."],
+  },
+  "Weekend plans": {
+    en: ["What are you doing this weekend?", "I want to visit a park.", "Do you like films?", "That sounds fun.", "Have a nice weekend."],
+    es: ["\u00bfQu\u00e9 va a hacer este fin de semana?", "Quiero visitar un parque.", "\u00bfLe gustan las pel\u00edculas?", "Suena divertido.", "Que tenga un buen fin de semana."],
+  },
 };
 
 export default function GuidedTalk({ lang, onPick }) {
@@ -35,3 +55,4 @@ export default function GuidedTalk({ lang, onPick }) {
     </div>
   );
 }
+
