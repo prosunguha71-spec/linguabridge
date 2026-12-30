@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+﻿import "../lessons.css";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import useAuth from "../hooks/useAuth";
 import SpeakButton from "../components/SpeakButton";
@@ -17,9 +18,9 @@ export default function Lessons() {
   const topic = LESSONS.find((t) => t.id === topicId);
 
   return (
-    <div className="panel wide">
+    <div className="panel wide lessons-card">
       <h2>{languageName(learn)} lessons</h2>
-      <p><Link to="/levels">&#129418; Play English levels</Link></p>
+      <p><Link to="/levels">&#127942; Play English levels</Link></p>
       <div className="topics">
         {LESSONS.map((t) => (
           <button key={t.id} className={t.id === topicId ? "" : "secondary"} onClick={() => setTopicId(t.id)}>
@@ -41,4 +42,5 @@ export default function Lessons() {
     </div>
   );
 }
+
 
