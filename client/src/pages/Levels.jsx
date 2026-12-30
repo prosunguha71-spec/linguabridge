@@ -1,3 +1,4 @@
+﻿import '../levels.css';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
@@ -122,12 +123,12 @@ export default function Levels() {
 
   if (!game) {
     return (
-      <div className="panel wide" style={{ textAlign: 'center' }}>
+      <div className="panel wide levels-card" style={{ textAlign: 'center' }}>
         <h2>🦊 Your English path</h2>
         <p>Finish a level to unlock the next one.</p>
         {STEPS.map((s, i) => (
           <p key={s}>
-            <button disabled={i > done} onClick={() => open(i)} style={{ minWidth: 220 }}>
+            <button className={i === done ? "current" : ""} disabled={i > done} onClick={() => open(i)} style={{ minWidth: 220 }}>
               {i < done ? '⭐ ' : i > done ? '🔒 ' : '▶ '}
               {typeof s === 'number' ? `Level ${s + 1}: ${LEVELS[s].title}` : `🏆 Test ${s.slice(4)}`}
             </button>
@@ -143,7 +144,7 @@ export default function Levels() {
   const passed = game.score >= Math.ceil(total * 0.8);
 
   return (
-    <div className="panel wide" style={{ textAlign: 'center' }}>
+    <div className="panel wide levels-card" style={{ textAlign: 'center' }}>
       {game.learning ? (
         <>
           <Fox text="Hello! Tap a word to hear it." />
@@ -177,3 +178,4 @@ export default function Levels() {
     </div>
   );
 }
+
