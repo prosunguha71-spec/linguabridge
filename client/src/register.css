@@ -1,0 +1,17 @@
+﻿body:has(.register-card) { min-height: 100vh; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' fill='none' stroke='%237c3aed' opacity='.25'%3E%3Ccircle cx='110' cy='110' r='100'/%3E%3Cellipse cx='110' cy='110' rx='45' ry='100'/%3E%3Cpath d='M10 110H210M24 60H196M24 160H196M110 10V210'/%3E%3C/svg%3E") right 40px top 60px / 220px no-repeat fixed,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 700' preserveAspectRatio='none'%3E%3Cpath d='M0 430C260 340 440 640 780 590S1200 270 1440 320V700H0Z' fill='%23c4b0f0' opacity='.55'/%3E%3Cpath d='M0 560C320 480 560 720 920 640S1270 450 1440 480V700H0Z' fill='%23a78bfa' opacity='.5'/%3E%3C/svg%3E") center / cover fixed,
+  linear-gradient(160deg, #f7f2ff, #e7dbfc) fixed !important; }
+body:has(.register-card)::before, body:has(.register-card)::after { display: none !important; }
+html:has(.register-card)::after { content: ''; position: fixed; inset: 0; pointer-events: none;
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237c3aed'%3E%3Cpath d='M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z'/%3E%3C/svg%3E");
+  background-image: var(--star), var(--star), var(--star), var(--star); background-repeat: no-repeat;
+  background-position: 12% 55%, 16% 84%, 82% 83%, 94% 58%; background-size: 26px, 22px, 22px, 28px; }
+html body form.panel.register-card { max-width: 500px; margin: 24px auto; padding: 24px 36px; color: #fff; background: radial-gradient(circle at 95% 0%, #6d28d9, transparent 45%), linear-gradient(155deg, #1f1038, #361a66) !important; border: 1px solid rgba(255,255,255,.65) !important; border-radius: 28px !important; box-shadow: 0 18px 45px rgba(91,33,182,.35) !important; }
+html body form.register-card :is(h2, h2::after, p, label, span, a) { color: #fff !important; }
+html body form.register-card p.fox-tip { background: #ede4fd; color: #2e1065 !important; border-radius: 18px; padding: 10px 16px; font-weight: 600; text-align: center; }
+html body form.register-card input:not([type='checkbox']) { width: 100%; box-sizing: border-box; color: #fff !important; color-scheme: dark; background: rgba(139,92,246,.22) !important; border: 1px solid #8b5cf6 !important; border-radius: 14px !important; }
+html body form.register-card input:-webkit-autofill { -webkit-text-fill-color: #fff; box-shadow: 0 0 0 100px #3b2070 inset; }
+html body form.register-card input.next-step { outline: 3px solid #fcd34d; outline-offset: 2px; }
+html body form.register-card button { min-height: 52px; background: linear-gradient(135deg, #6d28d9, #9333ea) !important; border: 1px solid #a78bfa !important; border-radius: 999px !important; box-shadow: 0 6px 18px rgba(139,92,246,.45) !important; color: #fff !important; }
+html body form.register-card p.error { color: #ff9ec7 !important; }
