@@ -1,4 +1,5 @@
-﻿import { remember, addReview } from '../services/mistakes';
+﻿import IndianWords from '../components/IndianWords';
+import { remember, addReview } from '../services/mistakes';
 import '../level-map.css';
 import { PlayGame, Confetti } from '../components/PlayGames';
 import '../levels.css';
@@ -78,6 +79,7 @@ export default function Levels() {
   const key = 'levels-' + (profile?.id ?? 'me');
   const [done, setDone] = useState(() => Number(localStorage.getItem(key)) || 0);
   const [game, setGame] = useState(null);
+  const [indian, setIndian] = useState(false);
 
   // Load saved stars; keep whichever is further, this device or the database
   useEffect(() => {
@@ -134,6 +136,8 @@ export default function Levels() {
     setGame(null);
   }
 
+  if (indian) return <IndianWords onBack={() => setIndian(false)} />;
+
   if (!game) {
     return (
       <div className="panel wide levels-card" style={{ textAlign: 'center' }}>
@@ -147,7 +151,8 @@ export default function Levels() {
             </button>
           </p>
         ))}
-        </div><Link to="/lessons">Back to lessons</Link>
+        </div><p><button type="button" onClick={() => setIndian(true)}>Learn Hindi or Bengali</button></p>
+        <Link to="/lessons">Back to lessons</Link>
       </div>
     );
   }
@@ -191,6 +196,7 @@ export default function Levels() {
     </div>
   );
 }
+
 
 
 
