@@ -1,4 +1,6 @@
-﻿import { useState } from "react";
+﻿import FoxGuide from "../components/FoxGuide";
+import "../register.css";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "../services/supabase";
 
@@ -33,8 +35,8 @@ export default function Register() {
   }
 
   return (
-    <form className="panel" onSubmit={handleSubmit}>
-      <h2>Create account</h2>
+    <form className="panel register-card" onSubmit={handleSubmit}>
+      <h2>Create account</h2><FoxGuide />
       <label className="field">
         Full name
         <input value={fullName} onChange={(e) => setFullName(e.target.value)} required />
@@ -64,6 +66,7 @@ export default function Register() {
     </form>
   );
 }
+
 
 
 
