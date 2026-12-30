@@ -1,4 +1,5 @@
-﻿import IndianWords from '../components/IndianWords';
+﻿import WordForest from '../components/WordForest';
+import IndianWords from '../components/IndianWords';
 import { remember, addReview } from '../services/mistakes';
 import '../level-map.css';
 import { PlayGame, Confetti } from '../components/PlayGames';
@@ -80,6 +81,7 @@ export default function Levels() {
   const [done, setDone] = useState(() => Number(localStorage.getItem(key)) || 0);
   const [game, setGame] = useState(null);
   const [indian, setIndian] = useState(false);
+  const [forest, setForest] = useState(false);
 
   // Load saved stars; keep whichever is further, this device or the database
   useEffect(() => {
@@ -136,6 +138,7 @@ export default function Levels() {
     setGame(null);
   }
 
+  if (forest) return <WordForest levels={STEPS.slice(0, done).filter((s) => typeof s === 'number').map((s) => LEVELS[s])} say={say} onBack={() => setForest(false)} />;
   if (indian) return <IndianWords onBack={() => setIndian(false)} />;
 
   if (!game) {
@@ -143,6 +146,7 @@ export default function Levels() {
       <div className="panel wide levels-card" style={{ textAlign: 'center' }}>
         <h2>🦊 Your English path</h2>
         <p>Finish a level to unlock the next one.</p>
+        <p><button type="button" className="current" onClick={() => setForest(true)}>My word forest</button></p>
         <div className="level-map">{STEPS.map((s, i) => (
           <p key={s}>
             <button className={i === done ? "current" : ""} disabled={i > done} onClick={() => open(i)} style={{ minWidth: 220 }}>
@@ -196,6 +200,7 @@ export default function Levels() {
     </div>
   );
 }
+
 
 
 
