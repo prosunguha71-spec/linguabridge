@@ -1,4 +1,5 @@
-﻿import { useWrongWords } from "../services/wrongWords";
+﻿import GuidedTalk from "../components/GuidedTalk";
+import { useWrongWords } from "../services/wrongWords";
 import { useSpellNotes } from "../services/spelling";
 import { useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -120,6 +121,7 @@ function ChatRoom() {
       {error && <p className="error">{error}</p>}
       {notice && <p className="notice">{notice}</p>}
       <label className="practice-switch"><input type="checkbox" checked={practising} onChange={(e) => setPractising(e.target.checked)} /> Practising {languageName(profile?.learn_language)}</label>
+      <GuidedTalk lang={profile?.learn_language} onPick={setText} />
       <form className="send-row" onSubmit={handleSend}>
         <input value={text} onChange={(e) => setText(e.target.value)} placeholder="Type a message" maxLength={1000} />
         <button disabled={sending || !text.trim()}>Send</button>
@@ -137,6 +139,7 @@ function ChatRoom() {
     </div>
   );
 }
+
 
 
 
