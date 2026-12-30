@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+﻿import WordBoard from "./WordBoard";
+import { useEffect, useState } from "react";
 import { supabase } from "../services/supabase";
 import { getRating } from "../services/ratings";
 import { languageName } from "../data/languages";
@@ -22,6 +23,8 @@ export default function PartnerProfile({ partnerId }) {
       <p><small>Teaches</small>{languageName(person.teach_language)}</p>
       <p><small>Learning</small>{languageName(person.learn_language)}</p>
       <p><small>Rating</small>{rating?.count ? `${rating.average} from ${rating.count}` : "No ratings yet"}</p>
+      <WordBoard partnerId={partnerId} />
     </aside>
   );
 }
+
