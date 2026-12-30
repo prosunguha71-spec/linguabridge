@@ -4,6 +4,8 @@ export const LANGUAGES = [
   { code: "ru", name: "Russian", speech: "ru-RU" },
 ];
 
+export const COMMON_LANGUAGES = ["English", "Spanish", "Russian", "Bengali", "Hindi"];
+
 export const languageName = (code) =>
   LANGUAGES.find((l) => l.code === code)?.name ?? "Not chosen";
 
