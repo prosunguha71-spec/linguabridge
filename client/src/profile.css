@@ -39,3 +39,5 @@ html body form.lang-form fieldset { border: 1px solid rgba(196,181,253,.55); bor
 html body form.lang-form :is(select, input:not([type="checkbox"])) { background: #2b1754 !important; color: #fff !important; border: 1px solid #a78bfa !important; border-radius: 14px !important; }
 html body form.lang-form input[type="checkbox"] { accent-color: #8b5cf6; }
 html body form.lang-form button { display: block; width: 100%; min-height: 54px; border-radius: 999px !important; color: #fff !important; background: linear-gradient(135deg, #6d28d9, #7e22ce) !important; border: 1px solid #a78bfa !important; box-shadow: 0 6px 18px rgba(139,92,246,.4) !important; }
+
+.lang-form fieldset { max-height: 180px; overflow-y: auto; }

@@ -48,6 +48,7 @@ export default function VoiceTest() {
   }
 
   if (!profile) return <p className="center">Loading...</p>;
+  if (!["en", "es", "ru"].includes(profile.teach_language)) return <div className="panel voice-card"><h2>Voice test</h2><p>The voice test for this language is coming soon.</p></div>;
 
   if (result) {
     return (
@@ -98,5 +99,6 @@ export default function VoiceTest() {
     </div>
   );
 }
+
 
 
