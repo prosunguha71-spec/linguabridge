@@ -1,10 +1,10 @@
-import { Router } from "express";
+﻿import { Router } from "express";
 import authCheck from "../middleware/authCheck.js";
 import rateLimit from "../middleware/rateLimit.js";
 import { translateText } from "../services/translate.js";
 import { LANGUAGE_NAMES } from "../utils/prompts.js";
 
-const NAMES = { ...LANGUAGE_NAMES, bn: "Bengali", hi: "Hindi" };
+const NAMES = { ...LANGUAGE_NAMES, bn: "Bengali", hi: "Hindi", ta: "Tamil", te: "Telugu", mr: "Marathi", gu: "Gujarati", kn: "Kannada", ml: "Malayalam", pa: "Punjabi", or: "Odia", as: "Assamese", ur: "Urdu", ne: "Nepali", ar: "Arabic", zh: "Chinese", ja: "Japanese", ko: "Korean", fr: "French", de: "German", it: "Italian", pt: "Portuguese", nl: "Dutch", sv: "Swedish", pl: "Polish", uk: "Ukrainian", el: "Greek", tr: "Turkish", fa: "Persian", he: "Hebrew", th: "Thai", vi: "Vietnamese", id: "Indonesian" };
 
 const router = Router();
 const limit = rateLimit({
@@ -26,3 +26,4 @@ router.post("/", authCheck, limit, async (req, res, next) => {
 });
 
 export default router;
+

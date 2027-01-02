@@ -16,6 +16,7 @@ export default function Lessons() {
   const learn = profile.learn_language;
   const know = profile.teach_language;
   const topic = LESSONS.find((t) => t.id === topicId);
+  if (!topic.items[0][learn]) return <div className="panel wide lessons-card"><h2>{languageName(learn)} lessons</h2><p>Lessons for this language are coming soon.</p></div>;
 
   return (
     <div className="panel wide lessons-card">
@@ -33,7 +34,7 @@ export default function Lessons() {
           <li key={item.en}>
             <div>
               <p className="phrase" lang={learn}>{item[learn]}</p>
-              <p className="meaning">{item[know]}</p>
+              <p className="meaning">{item[know] ?? item.en}</p>
             </div>
             <SpeakButton text={item[learn]} lang={speechCode(learn)} />
           </li>
@@ -42,5 +43,6 @@ export default function Lessons() {
     </div>
   );
 }
+
 
 
