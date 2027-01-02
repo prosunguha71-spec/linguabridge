@@ -33,7 +33,7 @@ export default function MessageBubble({ message, mine, translateTo, listenLang }
               {busy ? "Translating..." : "Translate"}
             </button>
           )}
-          {translation && <SpeakButton text={translation} lang={translateTo === "en" ? "en-US" : translateTo === "es" ? "es-ES" : "ru-RU"} />}
+          {translation && <SpeakButton text={translation} lang={{ en: "en-US", es: "es-ES", ru: "ru-RU", bn: "bn-IN", hi: "hi-IN" }[translateTo]} />}
         </div>
       )}
     </div>

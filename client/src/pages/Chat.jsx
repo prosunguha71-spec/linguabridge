@@ -1,4 +1,5 @@
-﻿import GuidedTalk from "../components/GuidedTalk";
+import GuidedTalk from "../components/GuidedTalk";
+import Dictionary, { CODES } from "../components/Dictionary";
 import { useWrongWords } from "../services/wrongWords";
 import { useSpellNotes } from "../services/spelling";
 import { useEffect, useRef, useState } from "react";
@@ -42,7 +43,7 @@ function ChatRoom() {
   const bottomRef = useRef(null); useWrongWords(partnerId); const notes = useSpellNotes(partnerId);
 
   useEffect(() => {
-    supabase.from("profiles").select("full_name, teach_language").eq("id", partnerId).maybeSingle()
+    supabase.from("profiles").select("full_name, teach_language, common_languages").eq("id", partnerId).maybeSingle()
       .then(({ data }) => setPartner(data));
     getRating(partnerId).then(setRating).catch(() => {});
   }, [partnerId]);
@@ -50,6 +51,11 @@ function ChatRoom() {
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  const [picked, setPicked] = useState("");
+  const shared = (profile?.common_languages ?? []).filter((n) => partner?.common_languages?.includes(n));
+  const chatLanguage = shared.includes(picked) ? picked : shared[0];
+  const translateTo = CODES[chatLanguage] ?? profile?.teach_language;
 
   async function handleSend(e) {
     e.preventDefault();
@@ -100,10 +106,10 @@ function ChatRoom() {
       <div className="messages">
         {messages.length === 0 && <p>Say hello. Write in either language.</p>}
         {messages.map((m) => (
-          <div key={m.id} className={m.sender_id === user.id ? "row mine" : "row theirs"}><MessageBubble
+          <div key={m.id} className={m.sender_id === user.id ? "row mine" : "row theirs"}><MessageBubble key={translateTo}
             message={m}
             mine={m.sender_id === user.id}
-            translateTo={profile?.teach_language}
+            translateTo={translateTo}
             listenLang={speechCode(partner?.teach_language)}
           />{notes[m.id] && <p className="spell-note">{notes[m.id]}</p>}</div>
         ))}
@@ -120,6 +126,14 @@ function ChatRoom() {
 
       {error && <p className="error">{error}</p>}
       {notice && <p className="notice">{notice}</p>}
+      {shared.length > 0 ? (
+        <label>Translate into{" "}
+          <select value={chatLanguage} onChange={(e) => setPicked(e.target.value)}>
+            {shared.map((n) => <option key={n}>{n}</option>)}
+          </select>
+        </label>
+      ) : <p>No common language yet. Both of you can add one in your languages page.</p>}
+      <Dictionary />
       <label className="practice-switch"><input type="checkbox" checked={practising} onChange={(e) => setPractising(e.target.checked)} /> Practising {languageName(profile?.learn_language)}</label>
       <GuidedTalk lang={profile?.learn_language} onPick={setText} />
       <form className="send-row" onSubmit={handleSend}>
